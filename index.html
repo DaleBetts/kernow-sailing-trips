@@ -7,7 +7,9 @@
     <meta name="description" content="Escape the ordinary. Day sails and evening trips along Cornwall's stunning coastline aboard Admiral Fitzroy. Join the waitlist for early access.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:wght@600;700&display=swap">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:wght@600;700&display=swap" rel="stylesheet"></noscript>
     <style>
         * {
             margin: 0;
@@ -1441,19 +1443,19 @@
             <div class="boat-carousel fade-in" id="boat-carousel">
                 <div class="carousel-track" id="carousel-track">
                     <div class="carousel-slide" data-caption="Admiral Fitzroy under sail">
-                        <img src="images/centaur/1.JPG" alt="Admiral Fitzroy under sail">
+                        <img src="images/centaur/1.JPG" alt="Admiral Fitzroy under sail" width="800" height="600" decoding="async" fetchpriority="high">
                     </div>
                     <div class="carousel-slide" data-caption="Cruising the Cornish coast">
-                        <img src="images/centaur/2.JPG" alt="Cruising the Cornish coast">
+                        <img src="images/centaur/2.JPG" alt="Cruising the Cornish coast" width="800" height="600" loading="lazy" decoding="async">
                     </div>
                     <div class="carousel-slide" data-caption="Your view from the deck">
-                        <img src="images/centaur/3.JPG" alt="View from the deck">
+                        <img src="images/centaur/3.JPG" alt="View from the deck" width="800" height="600" loading="lazy" decoding="async">
                     </div>
                     <div class="carousel-slide" data-caption="Spacious and comfortable">
-                        <img src="images/centaur/4.jpg" alt="Spacious cockpit">
+                        <img src="images/centaur/4.jpg" alt="Spacious cockpit" width="800" height="600" loading="lazy" decoding="async">
                     </div>
                     <div class="carousel-slide" data-caption="Ready for your adventure">
-                        <img src="images/centaur/5.JPG" alt="Admiral Fitzroy ready to sail">
+                        <img src="images/centaur/5.JPG" alt="Admiral Fitzroy ready to sail" width="800" height="600" loading="lazy" decoding="async">
                     </div>
                 </div>
                 <div class="carousel-dots">
@@ -1530,7 +1532,7 @@
         <div class="skipper-container">
             <div class="skipper-image fade-in">
                 <div class="skipper-photo">
-                    <img src="images/dale.JPG" alt="Dale Betts - Skipper">
+                    <img src="images/dale.JPG" alt="Dale Betts - Skipper" width="400" height="500" loading="lazy" decoding="async">
                 </div>
                 <div class="skipper-badge">RYA Yachtmaster</div>
             </div>
