@@ -1,0 +1,1843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kernow Sailing Trips | Premium Sailing Experiences in Cornwall</title>
+    <meta name="description" content="Escape the ordinary. Day sails and evening trips along Cornwall's stunning coastline aboard Admiral Fitzroy. Join the waitlist for early access.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --deep-navy: #0c1929;
+            --ocean: #1e3a5f;
+            --atlantic: #2d5a7b;
+            --sky: #7fb3d3;
+            --foam: #e8f4f8;
+            --sand: #f8f6f3;
+            --gold: #c9a55c;
+            --gold-light: #e4d4a5;
+            --white: #ffffff;
+            --text: #1a1a1a;
+            --text-muted: #5a5a5a;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            background: var(--white);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Fraunces', Georgia, serif;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        /* Sticky Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s ease, padding 0.3s ease;
+        }
+
+        .header.scrolled {
+            background: rgba(12, 25, 41, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 0.75rem 2rem;
+        }
+
+        .header-logo {
+            font-family: 'Fraunces', serif;
+            font-size: 1.25rem;
+            color: var(--white);
+            text-decoration: none;
+            letter-spacing: -0.02em;
+        }
+
+        .header-cta {
+            background: var(--gold);
+            color: var(--deep-navy);
+            padding: 0.75rem 1.5rem;
+            border-radius: 100px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .header-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(201, 165, 92, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--deep-navy) 0%, var(--ocean) 50%, var(--atlantic) 100%);
+        }
+
+        /* Placeholder for hero image - replace with actual image */
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(180deg, rgba(12, 25, 41, 0.4) 0%, rgba(12, 25, 41, 0.2) 50%, rgba(12, 25, 41, 0.6) 100%),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900"><defs><linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:%23ff9966"/><stop offset="50%" style="stop-color:%23ff5e62"/><stop offset="100%" style="stop-color:%231e3a5f"/></linearGradient></defs><rect fill="url(%23sky)" width="1440" height="900"/><ellipse cx="200" cy="600" rx="600" ry="400" fill="%231a365d" opacity="0.3"/></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Animated waves overlay */
+        .hero-waves {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 150px;
+            overflow: hidden;
+        }
+
+        .wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 200%;
+            height: 100%;
+            background-repeat: repeat-x;
+            animation: wave 12s linear infinite;
+        }
+
+        .wave:nth-child(1) {
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100'%3E%3Cpath fill='%23f8f6f3' d='M0,50 C360,100 720,0 1080,50 C1260,75 1350,75 1440,50 L1440,100 L0,100 Z'/%3E%3C/svg%3E");
+            background-size: 1440px 100px;
+            opacity: 1;
+            animation-duration: 12s;
+        }
+
+        .wave:nth-child(2) {
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100'%3E%3Cpath fill='%23f8f6f3' d='M0,60 C360,20 720,80 1080,40 C1260,20 1350,60 1440,40 L1440,100 L0,100 Z'/%3E%3C/svg%3E");
+            background-size: 1440px 100px;
+            opacity: 0.5;
+            animation-duration: 8s;
+            animation-direction: reverse;
+        }
+
+        @keyframes wave {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 2rem;
+            max-width: 900px;
+        }
+
+        .launch-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 100px;
+            color: var(--gold-light);
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .launch-badge::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--gold);
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 7vw, 5rem);
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.03em;
+            animation: fadeInUp 0.8s ease-out 0.1s both;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease-out 0.3s both;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: var(--deep-navy);
+            padding: 1rem 2rem;
+            border-radius: 100px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(201, 165, 92, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            padding: 1rem 2rem;
+            border-radius: 100px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Trust Cues Section */
+        .trust-section {
+            background: var(--sand);
+            padding: 4rem 2rem;
+        }
+
+        .trust-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem 3rem;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .trust-icon {
+            width: 24px;
+            height: 24px;
+            color: var(--atlantic);
+        }
+
+        /* Trip Cards Section */
+        .trips-section {
+            padding: 6rem 2rem;
+            background: var(--white);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--deep-navy);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+        }
+
+        .trips-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 2rem;
+        }
+
+        .trip-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .trip-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .trip-image {
+            height: 220px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .trip-image-bg {
+            position: absolute;
+            inset: 0;
+            transition: transform 0.6s ease;
+        }
+
+        .trip-card:hover .trip-image-bg {
+            transform: scale(1.05);
+        }
+
+        .trip-image-day {
+            background: linear-gradient(135deg, #7fb3d3 0%, #2d5a7b 100%);
+        }
+
+        .trip-image-evening {
+            background: linear-gradient(135deg, #ff9966 0%, #ff5e62 50%, #1e3a5f 100%);
+        }
+
+        .trip-image-weekend {
+            background: linear-gradient(135deg, #667eea 0%, #2d5a7b 100%);
+        }
+
+        .trip-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 0.4rem 0.8rem;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--deep-navy);
+        }
+
+        .trip-content {
+            padding: 2rem;
+        }
+
+        .trip-content h3 {
+            font-size: 1.5rem;
+            color: var(--deep-navy);
+            margin-bottom: 0.5rem;
+        }
+
+        .trip-duration {
+            color: var(--atlantic);
+            font-weight: 500;
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .trip-price {
+            font-family: 'Fraunces', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--deep-navy);
+            margin-bottom: 1rem;
+        }
+
+        .trip-highlights {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .trip-highlights li {
+            padding: 0.4rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .trip-highlights li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.7rem;
+            width: 6px;
+            height: 6px;
+            background: var(--gold);
+            border-radius: 50%;
+        }
+
+        .trip-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--deep-navy);
+            font-weight: 600;
+            text-decoration: none;
+            transition: gap 0.3s ease;
+        }
+
+        .trip-cta:hover {
+            gap: 0.75rem;
+        }
+
+        .trip-cta svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Boats Section */
+        .boats-section {
+            padding: 6rem 2rem;
+            background: var(--sand);
+        }
+
+        .boats-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        @media (max-width: 900px) {
+            .boats-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        .boats-content h2 {
+            font-size: clamp(2rem, 4vw, 2.75rem);
+            color: var(--deep-navy);
+            margin-bottom: 1rem;
+        }
+
+        .boats-content .boat-name {
+            font-family: 'Fraunces', serif;
+            font-size: 1.25rem;
+            color: var(--gold);
+            font-style: italic;
+            margin-bottom: 1.5rem;
+        }
+
+        .boats-content p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .boat-specs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .boat-spec {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .boat-spec svg {
+            width: 20px;
+            height: 20px;
+            color: var(--atlantic);
+            flex-shrink: 0;
+        }
+
+        /* Image Carousel */
+        .boat-carousel {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            aspect-ratio: 4/3;
+            position: relative;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .carousel-slide::after {
+            content: attr(data-caption);
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1rem 1.5rem;
+            background: linear-gradient(transparent, rgba(0,0,0,0.6));
+            color: var(--white);
+            font-size: 0.9rem;
+        }
+
+        .carousel-nav {
+            position: absolute;
+            bottom: 1rem;
+            right: 1rem;
+            display: flex;
+            gap: 0.5rem;
+            z-index: 10;
+        }
+
+        .carousel-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255,255,255,0.9);
+            color: var(--deep-navy);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .carousel-btn:hover {
+            background: var(--white);
+            transform: scale(1.05);
+        }
+
+        .carousel-btn svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .carousel-dots {
+            position: absolute;
+            bottom: 1rem;
+            left: 1.5rem;
+            display: flex;
+            gap: 0.5rem;
+            z-index: 10;
+        }
+
+        .carousel-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.4);
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            padding: 0;
+        }
+
+        .carousel-dot.active {
+            background: var(--white);
+            width: 24px;
+            border-radius: 4px;
+        }
+
+        /* Experience Section */
+        .experience-section {
+            padding: 6rem 2rem;
+            background: var(--deep-navy);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .experience-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(201, 165, 92, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .experience-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        @media (max-width: 768px) {
+            .experience-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        .experience-content h2 {
+            font-size: clamp(2rem, 4vw, 2.75rem);
+            margin-bottom: 1.5rem;
+            color: var(--white);
+        }
+
+        .experience-content p {
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .experience-list {
+            list-style: none;
+        }
+
+        .experience-list li {
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .experience-list li:last-child {
+            border-bottom: none;
+        }
+
+        .experience-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(201, 165, 92, 0.2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: var(--gold);
+        }
+
+        .experience-text h4 {
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .experience-text p {
+            font-size: 0.95rem;
+            margin-bottom: 0;
+            opacity: 0.75;
+        }
+
+        .experience-visual {
+            background: linear-gradient(135deg, var(--atlantic) 0%, var(--ocean) 100%);
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .experience-visual::before {
+            content: '"';
+            position: absolute;
+            top: 1rem;
+            left: 2rem;
+            font-family: 'Fraunces', serif;
+            font-size: 6rem;
+            color: rgba(255, 255, 255, 0.1);
+            line-height: 1;
+        }
+
+        .experience-quote {
+            font-size: 1.5rem;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .experience-visual .btn-primary {
+            margin-top: 1rem;
+        }
+
+        /* Skipper Section */
+        .skipper-section {
+            padding: 6rem 2rem;
+            background: var(--white);
+        }
+
+        .skipper-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        @media (max-width: 900px) {
+            .skipper-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        .skipper-image {
+            position: relative;
+        }
+
+        .skipper-photo {
+            width: 100%;
+            aspect-ratio: 4/5;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .skipper-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+        }
+
+        .skipper-badge {
+            position: absolute;
+            bottom: -1rem;
+            right: -1rem;
+            background: var(--gold);
+            color: var(--deep-navy);
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: 0 10px 30px rgba(201, 165, 92, 0.3);
+        }
+
+        @media (max-width: 900px) {
+            .skipper-badge {
+                bottom: 1rem;
+                right: 1rem;
+            }
+        }
+
+        .skipper-content h2 {
+            font-size: clamp(2rem, 4vw, 2.75rem);
+            color: var(--deep-navy);
+            margin-bottom: 0.5rem;
+        }
+
+        .skipper-name {
+            font-family: 'Fraunces', serif;
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .skipper-content p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .skipper-credentials {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #eee;
+        }
+
+        .credential {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .credential-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--foam);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .credential-icon svg {
+            width: 24px;
+            height: 24px;
+            color: var(--atlantic);
+        }
+
+        .credential-text {
+            font-size: 0.95rem;
+        }
+
+        .credential-text strong {
+            display: block;
+            color: var(--deep-navy);
+            margin-bottom: 0.1rem;
+        }
+
+        .credential-text span {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Waitlist Section */
+        .waitlist-section {
+            padding: 6rem 2rem;
+            background: var(--sand);
+            text-align: center;
+        }
+
+        .waitlist-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .waitlist-section h2 {
+            font-size: clamp(2rem, 4vw, 2.75rem);
+            color: var(--deep-navy);
+            margin-bottom: 1rem;
+        }
+
+        .waitlist-section > .waitlist-container > p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .waitlist-form {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 500px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            background: var(--white);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--atlantic);
+            box-shadow: 0 0 0 3px rgba(45, 90, 123, 0.1);
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .preference-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .preference-chip {
+            position: relative;
+        }
+
+        .preference-chip input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .preference-chip label {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: var(--foam);
+            border: 1px solid #e0e0e0;
+            border-radius: 100px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+            margin-bottom: 0;
+        }
+
+        .preference-chip input:checked + label {
+            background: var(--deep-navy);
+            color: var(--white);
+            border-color: var(--deep-navy);
+        }
+
+        .preference-chip label:hover {
+            border-color: var(--atlantic);
+        }
+
+        .waitlist-form .btn-primary {
+            width: 100%;
+            padding: 1.1rem 2rem;
+            font-size: 1.05rem;
+            margin-top: 1.5rem;
+        }
+
+        .form-trust {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .form-trust span {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .form-trust svg {
+            width: 16px;
+            height: 16px;
+            color: var(--gold);
+        }
+
+        .form-success {
+            display: none;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .form-success.show {
+            display: block;
+        }
+
+        .form-success svg {
+            width: 60px;
+            height: 60px;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .form-success h3 {
+            font-size: 1.5rem;
+            color: var(--deep-navy);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-success p {
+            color: var(--text-muted);
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            padding: 6rem 2rem;
+            background: var(--white);
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-section h2 {
+            text-align: center;
+            font-size: clamp(2rem, 4vw, 2.75rem);
+            color: var(--deep-navy);
+            margin-bottom: 3rem;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid #eee;
+        }
+
+        .faq-question {
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 1.5rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            text-align: left;
+            font-family: inherit;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--deep-navy);
+            transition: color 0.2s ease;
+        }
+
+        .faq-question:hover {
+            color: var(--atlantic);
+        }
+
+        .faq-icon {
+            width: 24px;
+            height: 24px;
+            position: relative;
+            flex-shrink: 0;
+            margin-left: 1rem;
+        }
+
+        .faq-icon::before,
+        .faq-icon::after {
+            content: '';
+            position: absolute;
+            background: currentColor;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-icon::before {
+            width: 2px;
+            height: 14px;
+            top: 5px;
+            left: 11px;
+        }
+
+        .faq-icon::after {
+            width: 14px;
+            height: 2px;
+            top: 11px;
+            left: 5px;
+        }
+
+        .faq-item.open .faq-icon::before {
+            transform: rotate(90deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 300px;
+            padding-bottom: 1.5rem;
+        }
+
+        .faq-answer p {
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--deep-navy);
+            color: var(--white);
+            padding: 4rem 2rem;
+        }
+
+        .footer-container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .footer-main {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            padding-bottom: 3rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-cta h3 {
+            font-size: 1.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-cta p {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .social-link svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .footer-bottom {
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .footer-bottom a {
+            color: rgba(255, 255, 255, 0.5);
+            text-decoration: none;
+        }
+
+        .footer-bottom a:hover {
+            color: var(--white);
+        }
+
+        .footer-legal {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Mobile refinements */
+        @media (max-width: 768px) {
+            .header {
+                padding: 1rem;
+            }
+
+            .header.scrolled {
+                padding: 0.5rem 1rem;
+            }
+
+            .header-logo {
+                font-size: 1.1rem;
+            }
+
+            .header-cta {
+                padding: 0.6rem 1rem;
+                font-size: 0.85rem;
+            }
+
+            .trust-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+
+            .trips-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-main {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-legal {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sticky Header -->
+    <header class="header" id="header">
+        <a href="#" class="header-logo">Kernow Sailing</a>
+        <a href="#waitlist" class="header-cta">Join Waitlist</a>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-waves">
+            <div class="wave"></div>
+            <div class="wave"></div>
+        </div>
+        <div class="hero-content">
+            <div class="launch-badge">Launching Soon - Limited Early Access</div>
+            <h1>Escape Under Sail</h1>
+            <p class="hero-subtitle">Day sails and evening trips along Cornwall's most breathtaking coastline. Launching from Loe Beach, Feock.</p>
+            <div class="hero-ctas">
+                <a href="#waitlist" class="btn-primary">Join the Waitlist</a>
+                <a href="#trips" class="btn-secondary">View Trip Ideas</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Cues -->
+    <section class="trust-section">
+        <div class="trust-container">
+            <div class="trust-item">
+                <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+                <span>Safety-First Approach</span>
+            </div>
+            <div class="trust-item">
+                <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 6v6l4 2"/>
+                </svg>
+                <span>Skipper-Led Experiences</span>
+            </div>
+            <div class="trust-item">
+                <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
+                </svg>
+                <span>Small Groups Only</span>
+            </div>
+            <div class="trust-item">
+                <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+                    <circle cx="12" cy="10" r="3"/>
+                </svg>
+                <span>Local Cornwall Knowledge</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trip Cards Section -->
+    <section class="trips-section" id="trips">
+        <div class="section-header fade-in">
+            <h2>Choose Your Escape</h2>
+            <p>Two ways to experience Cornwall's coastline from the water. Each trip crafted for a different pace, a different perspective.</p>
+        </div>
+        <div class="trips-grid">
+            <!-- Day Sails -->
+            <div class="trip-card fade-in">
+                <div class="trip-image">
+                    <div class="trip-image-bg trip-image-day"></div>
+                    <span class="trip-badge">Most Popular</span>
+                </div>
+                <div class="trip-content">
+                    <h3>Day Sails</h3>
+                    <p class="trip-duration">5 hours sailing</p>
+                    <p class="trip-price">From £499</p>
+                    <ul class="trip-highlights">
+                        <li>Explore hidden coves and coastal landmarks</li>
+                        <li>Perfect for first-time sailors and families</li>
+                        <li>Light refreshments included</li>
+                    </ul>
+                    <a href="#waitlist" class="trip-cta">
+                        Register interest
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Evening Sails -->
+            <div class="trip-card fade-in">
+                <div class="trip-image">
+                    <div class="trip-image-bg trip-image-evening"></div>
+                    <span class="trip-badge">Golden Hour</span>
+                </div>
+                <div class="trip-content">
+                    <h3>Evening Sails</h3>
+                    <p class="trip-duration">2.5 hours at sunset</p>
+                    <p class="trip-price">From £249</p>
+                    <ul class="trip-highlights">
+                        <li>Watch the sun set over the Carrick Roads</li>
+                        <li>Romantic escapes and small celebrations</li>
+                        <li>Prosecco and light bites available</li>
+                    </ul>
+                    <a href="#waitlist" class="trip-cta">
+                        Register interest
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Boats Section -->
+    <section class="boats-section" id="boat">
+        <div class="boats-container">
+            <div class="boats-content fade-in">
+                <h2>Meet the Boat</h2>
+                <p class="boat-name">Admiral Fitzroy</p>
+                <p>Your home on the water for every trip. Admiral Fitzroy is a beautifully maintained sailing yacht, perfectly suited for exploring Cornwall's coastline in comfort and style.</p>
+                <p>With spacious cockpit seating, a sheltered cabin for when the weather turns, and all the modern safety equipment you'd expect, she's ready to show you the Fal Estuary at its finest.</p>
+                <div class="boat-specs">
+                    <div class="boat-spec">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
+                        </svg>
+                        <span>Up to 6 guests</span>
+                    </div>
+                    <div class="boat-spec">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                        <span>Full safety kit</span>
+                    </div>
+                    <div class="boat-spec">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2"/>
+                            <path d="M3 9h18M9 21V9"/>
+                        </svg>
+                        <span>Covered cabin</span>
+                    </div>
+                    <div class="boat-spec">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 6v6l4 2"/>
+                        </svg>
+                        <span>Comfortable seating</span>
+                    </div>
+                </div>
+            </div>
+            <div class="boat-carousel fade-in" id="boat-carousel">
+                <div class="carousel-track" id="carousel-track">
+                    <div class="carousel-slide" data-caption="Admiral Fitzroy under sail">
+                        <img src="images/centaur/1.JPG" alt="Admiral Fitzroy under sail">
+                    </div>
+                    <div class="carousel-slide" data-caption="Cruising the Cornish coast">
+                        <img src="images/centaur/2.JPG" alt="Cruising the Cornish coast">
+                    </div>
+                    <div class="carousel-slide" data-caption="Your view from the deck">
+                        <img src="images/centaur/3.JPG" alt="View from the deck">
+                    </div>
+                    <div class="carousel-slide" data-caption="Spacious and comfortable">
+                        <img src="images/centaur/4.jpg" alt="Spacious cockpit">
+                    </div>
+                    <div class="carousel-slide" data-caption="Ready for your adventure">
+                        <img src="images/centaur/5.JPG" alt="Admiral Fitzroy ready to sail">
+                    </div>
+                </div>
+                <div class="carousel-dots">
+                    <button class="carousel-dot active" data-index="0"></button>
+                    <button class="carousel-dot" data-index="1"></button>
+                    <button class="carousel-dot" data-index="2"></button>
+                    <button class="carousel-dot" data-index="3"></button>
+                    <button class="carousel-dot" data-index="4"></button>
+                </div>
+                <div class="carousel-nav">
+                    <button class="carousel-btn" id="carousel-prev">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+                    </button>
+                    <button class="carousel-btn" id="carousel-next">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="experience-section">
+        <div class="experience-container">
+            <div class="experience-content fade-in">
+                <h2>Why Sail With Us</h2>
+                <p>This isn't a tourist boat trip. It's a genuine sailing experience on Cornwall's most beautiful stretch of water, with space to breathe and time to reconnect.</p>
+                <ul class="experience-list">
+                    <li>
+                        <div class="experience-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                                <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/>
+                                <path d="M12 6v6l4 2"/>
+                            </svg>
+                        </div>
+                        <div class="experience-text">
+                            <h4>Small Groups, Big Moments</h4>
+                            <p>Maximum 6 guests means space, comfort, and personal attention.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="experience-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                                <path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/>
+                            </svg>
+                        </div>
+                        <div class="experience-text">
+                            <h4>Curated Routes</h4>
+                            <p>Local knowledge unlocks hidden spots most visitors never see.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="experience-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                                <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+                            </svg>
+                        </div>
+                        <div class="experience-text">
+                            <h4>Relaxed, Premium Feel</h4>
+                            <p>Quality refreshments, comfortable seating, and an unhurried pace.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="experience-visual fade-in">
+                <p class="experience-quote">The Fal Estuary is one of the world's great natural harbours. We're here to share it properly.</p>
+                <a href="#waitlist" class="btn-primary">Join the Waitlist</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skipper Section -->
+    <section class="skipper-section" id="skipper">
+        <div class="skipper-container">
+            <div class="skipper-image fade-in">
+                <div class="skipper-photo">
+                    <img src="images/dale.JPG" alt="Dale Betts - Skipper">
+                </div>
+                <div class="skipper-badge">RYA Yachtmaster</div>
+            </div>
+            <div class="skipper-content fade-in">
+                <h2>Meet the Skipper</h2>
+                <p class="skipper-name">Dale Betts</p>
+                <p>With a genuine passion for sailing and the Cornish coastline, Dale brings both expertise and enthusiasm to every trip. Whether you want to learn the ropes or simply sit back and enjoy the ride, he's equally happy either way.</p>
+                <p>Every sail is an opportunity to share the magic of being on the water. Dale loves introducing newcomers to sailing just as much as swapping stories with seasoned sailors.</p>
+                <div class="skipper-credentials">
+                    <div class="credential">
+                        <div class="credential-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+                                <path d="M22 4L12 14.01l-3-3"/>
+                            </svg>
+                        </div>
+                        <div class="credential-text">
+                            <strong>RYA Yachtmaster Coastal</strong>
+                            <span>Professionally qualified skipper</span>
+                        </div>
+                    </div>
+                    <div class="credential">
+                        <div class="credential-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/>
+                            </svg>
+                        </div>
+                        <div class="credential-text">
+                            <strong>1,000+ Nautical Miles</strong>
+                            <span>Extensive sailing experience</span>
+                        </div>
+                    </div>
+                    <div class="credential">
+                        <div class="credential-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+                            </svg>
+                        </div>
+                        <div class="credential-text">
+                            <strong>Happy to Teach</strong>
+                            <span>Learn as much or as little as you like</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Waitlist Section -->
+    <section class="waitlist-section" id="waitlist">
+        <div class="waitlist-container fade-in">
+            <h2>Be First on the List</h2>
+            <p>We're opening a limited number of early access spots. Join the waitlist to secure your place before dates go live.</p>
+            <div class="waitlist-form" id="waitlist-form">
+                <form id="signup-form" action="https://formsubmit.co/kernowcloudconsulting@gmail.com" method="POST">
+                    <!-- FormSubmit configuration -->
+                    <input type="hidden" name="_subject" value="New Waitlist Signup - Kernow Sailing Trips">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="_next" value="https://kernow-sailing-trips.pages.dev/#waitlist-success">
+                    <input type="hidden" name="_template" value="table">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name</label>
+                            <input type="text" id="firstName" name="firstName" required placeholder="Your first name">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" required placeholder="you@example.com">
+                        </div>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Interested in (optional)</label>
+                        <div class="preference-chips">
+                            <div class="preference-chip">
+                                <input type="checkbox" id="pref-day" name="preference" value="day">
+                                <label for="pref-day">Day Sails</label>
+                            </div>
+                            <div class="preference-chip">
+                                <input type="checkbox" id="pref-evening" name="preference" value="evening">
+                                <label for="pref-evening">Evening Sails</label>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary">Join the Waitlist</button>
+                </form>
+                <div class="form-trust">
+                    <span>
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        No spam, ever
+                    </span>
+                    <span>
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+                        Early access only
+                    </span>
+                </div>
+            </div>
+            <div class="form-success" id="form-success">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M9 12l2 2 4-4"/>
+                </svg>
+                <h3>You're on the list!</h3>
+                <p>We'll be in touch as soon as dates are released. Keep an eye on your inbox.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section" id="faq">
+        <div class="faq-container">
+            <h2 class="fade-in">Common Questions</h2>
+
+            <div class="faq-item fade-in">
+                <button class="faq-question">
+                    Where do trips depart from?
+                    <span class="faq-icon"></span>
+                </button>
+                <div class="faq-answer">
+                    <p>All trips launch from Loe Beach in Feock, on the beautiful Fal Estuary. There's parking nearby, and we'll send full directions when you book. The location offers sheltered waters and easy access to both the estuary and the open coast.</p>
+                </div>
+            </div>
+
+            <div class="faq-item fade-in">
+                <button class="faq-question">
+                    How long are the trips?
+                    <span class="faq-icon"></span>
+                </button>
+                <div class="faq-answer">
+                    <p>Evening sails run for 2.5 hours, perfect for catching the sunset. Day sails are 5 hours, giving you time to explore properly and discover the hidden gems of the Fal Estuary and beyond.</p>
+                </div>
+            </div>
+
+            <div class="faq-item fade-in">
+                <button class="faq-question">
+                    What's included?
+                    <span class="faq-icon"></span>
+                </button>
+                <div class="faq-answer">
+                    <p>All safety equipment, skipper expertise, and a memorable experience on the water. Light refreshments are included on all trips. Evening sails offer optional Prosecco packages, and longer trips can include catered lunches. We'll share full details when booking opens.</p>
+                </div>
+            </div>
+
+            <div class="faq-item fade-in">
+                <button class="faq-question">
+                    What should I bring?
+                    <span class="faq-icon"></span>
+                </button>
+                <div class="faq-answer">
+                    <p>Dress for the weather in layers you don't mind getting slightly damp. Soft-soled shoes work best on deck. We recommend sunscreen, sunglasses, and a light waterproof layer even on fine days. We'll send a full checklist before your trip.</p>
+                </div>
+            </div>
+
+            <div class="faq-item fade-in">
+                <button class="faq-question">
+                    What about the weather?
+                    <span class="faq-icon"></span>
+                </button>
+                <div class="faq-answer">
+                    <p>Safety comes first. We monitor forecasts closely and will contact you in advance if conditions look unsuitable. If we need to reschedule, we'll work with you to find an alternative date. Light rain rarely stops us - it's part of the adventure.</p>
+                </div>
+            </div>
+
+            <div class="faq-item fade-in">
+                <button class="faq-question">
+                    Is this suitable for beginners?
+                    <span class="faq-icon"></span>
+                </button>
+                <div class="faq-answer">
+                    <p>Absolutely. No sailing experience is required. Your skipper handles everything, and you can be as involved or relaxed as you like. Many guests have never been on a sailing boat before - that's often what makes it special.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-main">
+                <div class="footer-cta">
+                    <h3>Ready to set sail?</h3>
+                    <p>Join the waitlist and be first to book when we launch.</p>
+                    <a href="#waitlist" class="btn-primary">Join the Waitlist</a>
+                </div>
+                <div class="footer-links">
+                    <a href="https://instagram.com" target="_blank" class="social-link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="2" width="20" height="20" rx="5"/>
+                            <circle cx="12" cy="12" r="4"/>
+                            <circle cx="18" cy="6" r="1"/>
+                        </svg>
+                        Instagram
+                    </a>
+                    <a href="mailto:hello@kernowsailingtrips.com">hello@kernowsailingtrips.com</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Kernow Sailing Trips. Loe Beach, Feock, Cornwall.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Sticky header scroll effect
+        const header = document.getElementById('header');
+        let lastScroll = 0;
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            if (currentScroll > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+            lastScroll = currentScroll;
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // FAQ accordion
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', () => {
+                const item = button.parentElement;
+                const isOpen = item.classList.contains('open');
+
+                // Close all others
+                document.querySelectorAll('.faq-item').forEach(faq => {
+                    faq.classList.remove('open');
+                });
+
+                // Toggle current
+                if (!isOpen) {
+                    item.classList.add('open');
+                }
+            });
+        });
+
+        // Check for success redirect from FormSubmit
+        if (window.location.hash === '#waitlist-success') {
+            // Show success state
+            document.getElementById('signup-form').style.display = 'none';
+            document.querySelector('.form-trust').style.display = 'none';
+            document.getElementById('form-success').classList.add('show');
+            // Scroll to the waitlist section
+            document.getElementById('waitlist').scrollIntoView({ behavior: 'smooth' });
+            // Clean up the URL hash
+            history.replaceState(null, '', window.location.pathname);
+        }
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Boat carousel
+        const carouselTrack = document.getElementById('carousel-track');
+        const carouselDots = document.querySelectorAll('.carousel-dot');
+        const prevBtn = document.getElementById('carousel-prev');
+        const nextBtn = document.getElementById('carousel-next');
+        let currentSlide = 0;
+        const totalSlides = 5;
+
+        function updateCarousel() {
+            carouselTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+            carouselDots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        prevBtn.addEventListener('click', () => {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateCarousel();
+        });
+
+        nextBtn.addEventListener('click', () => {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateCarousel();
+        });
+
+        carouselDots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                currentSlide = parseInt(dot.dataset.index);
+                updateCarousel();
+            });
+        });
+
+        // Auto-advance carousel every 5 seconds
+        setInterval(() => {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateCarousel();
+        }, 5000);
+    </script>
+</body>
+</html>
